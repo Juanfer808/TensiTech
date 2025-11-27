@@ -1,2 +1,2 @@
 # TensiTech
-Proyecto en grupo para la programación de un tensiometro y aplicación de control de medidas y recordatorios
+Proyecto en grupo para la programación de un tensiómetro y aplicación de control de medidas y recordatorios.
