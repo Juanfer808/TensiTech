@@ -17,24 +17,17 @@ public class PacienteService {
     @Autowired
     private PacienteRepository pacienteRepository;
 
-    // NECESARIO: Inyectamos el repositorio de medidas para poder guardarlas desde aquí
     @Autowired
     private MedidaRepository medidaRepository;
 
-    // --- NUEVO MÉTODO (Soluciona el error rojo en tu Controller) ---
     public Medida agregarMedidaAPaciente(Long pacienteId, Medida medida) {
-        // 1. Buscamos al paciente por su ID
         Paciente paciente = pacienteRepository.findById(pacienteId)
                 .orElseThrow(() -> new RuntimeException("Paciente no encontrado con id: " + pacienteId));
         
-        // 2. Vinculamos la medida al paciente encontrado (Foreign Key)
-        medida.setPaciente(paciente);
+        medida.setUsuario(paciente); // Asignamos al usuario
         
-        // 3. Guardamos la medida en la base de datos
         return medidaRepository.save(medida);
     }
-
-    // --- MÉTODOS CRUD DE PACIENTE (Los que ya tenías) ---
 
     // CREATE
     public Paciente registrarPaciente(Paciente paciente) {
@@ -47,12 +40,12 @@ public class PacienteService {
         return pacienteRepository.save(paciente);
     }
 
-    // READ (Todos)
+    // READ
     public List<Paciente> listarTodos() {
         return pacienteRepository.findAll();
     }
 
-    // READ (Uno)
+    // READ BY ID
     public Optional<Paciente> obtenerPorId(Long id) {
         return pacienteRepository.findById(id);
     }
@@ -60,12 +53,12 @@ public class PacienteService {
     // UPDATE
     public Paciente actualizarPaciente(Long id, Paciente nuevosDatos) {
         return pacienteRepository.findById(id).map(pacienteExistente -> {
-            // Actualizamos campos de Usuario (Padre)
+            // Campos de Usuario
             pacienteExistente.setNombre(nuevosDatos.getNombre());
             pacienteExistente.setEmail(nuevosDatos.getEmail());
             pacienteExistente.setFechaNacimiento(nuevosDatos.getFechaNacimiento());
             
-            // Actualizamos campos de Paciente (Hijo)
+            // Campos de Paciente
             pacienteExistente.setNss(nuevosDatos.getNss());
             pacienteExistente.setCiudad(nuevosDatos.getCiudad());
             pacienteExistente.setPais(nuevosDatos.getPais());

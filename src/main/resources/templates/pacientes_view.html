@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestión de Pacientes</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f4f6f8; }
+        h1 { color: #2c3e50; text-align: center; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        
+        /* Botón de navegación */
+        .nav-btn { display: inline-block; padding: 10px 20px; background: #34495e; color: white; text-decoration: none; border-radius: 5px; margin-bottom: 20px; }
+        
+        /* Formulario y Tabla */
+        input, button { width: 100%; margin: 5px 0; padding: 10px; box-sizing: border-box; }
+        button { background-color: #2980b9; color: white; border: none; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background-color: #2c3e50; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="/medidas" class="nav-btn">➡️ Ir a Gestión de Medidas</a>
+
+    <h1>Gestión de Pacientes</h1>
+
+    <div style="background: #eaf2f8; padding: 15px; border-radius: 5px;">
+        <h3>Nuevo Paciente</h3>
+        <form th:action="@{/pacientes}" th:object="${nuevoPaciente}" method="post">
+            
+            <label>Datos Personales:</label>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" th:field="*{nombre}" placeholder="Nombre Completo" required/>
+                <input type="email" th:field="*{email}" placeholder="Correo Electrónico" required/>
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <input type="password" th:field="*{contraseña}" placeholder="Contraseña" required/>
+                <input type="date" th:field="*{fechaNacimiento}" required/>
+            </div>
+
+            <label>Datos Médicos:</label>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" th:field="*{nss}" placeholder="NSS (Seguridad Social)" required/>
+                <input type="text" th:field="*{ciudad}" placeholder="Ciudad" required/>
+                <input type="text" th:field="*{pais}" placeholder="País" required/>
+            </div>
+
+            <button type="submit">DAR DE ALTA</button>
+        </form>
+    </div>
+
+    <h3>Listado de Pacientes</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>NSS</th>
+                <th>Ciudad</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${listaPacientes}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.nombre}"></td>
+                <td th:text="${p.email}"></td>
+                <td th:text="${p.nss}"></td>
+                <td th:text="${p.ciudad}"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>TensiTech - Registro</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .register-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        h1 { color: #1a73e8; text-align: center; margin-bottom: 20px; }
+        label { font-weight: bold; display: block; margin-top: 10px; color: #555; }
+        input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .row { display: flex; gap: 10px; }
+        button { width: 100%; padding: 12px; background-color: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 20px; font-weight: bold; }
+        button:hover { background-color: #219150; }
+        .back-link { display: block; text-align: center; margin-top: 15px; text-decoration: none; color: #1a73e8; }
+        .optional-section { border-top: 1px solid #eee; margin-top: 20px; padding-top: 10px; }
+        .info-text { font-size: 0.85em; color: #7f8c8d; font-weight: normal; }
+    </style>
+</head>
+<body>
+
+<div class="register-card">
+    <h1>Crear Cuenta</h1>
+    
+    <form th:action="@{/registro}" th:object="${nuevoPaciente}" method="post">
+        
+        <label>Datos de Acceso:</label>
+        <input type="email" th:field="*{email}" placeholder="Correo Electrónico" required />
+        <input type="password" th:field="*{contraseña}" placeholder="Contraseña" required />
+
+        <label>Datos Personales:</label>
+        <input type="text" th:field="*{nombre}" placeholder="Nombre Completo" required />
+        <input type="date" th:field="*{fechaNacimiento}" required />
+
+        <div class="optional-section">
+            <label>Datos Médicos <span class="info-text">(Solo si eres paciente)</span>:</label>
+            <div class="row">
+                <input type="text" th:field="*{nss}" placeholder="NSS (Opcional)" />
+                <input type="text" th:field="*{ciudad}" placeholder="Ciudad" />
+            </div>
+            <input type="text" th:field="*{pais}" placeholder="País" />
+        </div>
+
+        <button type="submit">REGISTRARME</button>
+    </form>
+
+    <a href="/" class="back-link">Volver al Login</a>
+</div>
+
+</body>
+</html>

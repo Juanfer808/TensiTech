@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Mi Perfil</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f6f8; padding: 40px; }
+        .card { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .data-row { margin: 15px 0; font-size: 1.1em; }
+        .label { font-weight: bold; color: #7f8c8d; width: 150px; display: inline-block; }
+        
+        /* Caja especial para Pacientes */
+        .patient-box { background-color: #eaf2f8; padding: 15px; border-radius: 5px; margin-top: 20px; border-left: 5px solid #3498db; }
+        
+        .btn { display: inline-block; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; text-align: center; }
+        .btn-blue { background: #3498db; color: white; display: block; width: fit-content; margin: 30px auto 0 auto; }
+        .btn-red { background: #e74c3c; color: white; float: right; font-size: 0.9em; padding: 8px 15px; margin-top: 0; }
+        .btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <a href="/logout" class="btn btn-red">Cerrar Sesión</a>
+    <h1>Mi Perfil</h1>
+
+    <div class="data-row">
+        <span class="label">ID:</span>
+        <span th:text="${usuario.id}"></span>
+    </div>
+    <div class="data-row">
+        <span class="label">Nombre:</span>
+        <span th:text="${usuario.nombre}"></span>
+    </div>
+    <div class="data-row">
+        <span class="label">Email:</span>
+        <span th:text="${usuario.email}"></span>
+    </div>
+    <div class="data-row">
+        <span class="label">Fecha Nac.:</span>
+        <span th:text="${usuario.fechaNacimiento}"></span>
+    </div>
+
+    <div th:if="${esPaciente}" class="patient-box">
+        <h3 style="color: #2980b9; margin-top: 0;">Ficha Médica</h3>
+        <div class="data-row">
+            <span class="label">NSS:</span>
+            <span th:text="${datosPaciente.nss}" style="font-weight: bold;"></span>
+        </div>
+        <div class="data-row">
+            <span class="label">Ubicación:</span>
+            <span th:text="${datosPaciente.ciudad + ', ' + datosPaciente.pais}"></span>
+        </div>
+    </div>
+
+    <div th:unless="${esPaciente}" style="margin-top: 20px; padding: 10px; border-top: 1px solid #eee; color: #777; font-size: 0.9em; text-align: center;">
+        <p>Usuario estándar (Sin datos de Seguridad Social)</p>
+    </div>
+
+    <a href="/medidas" class="btn btn-blue">Ir a Mis Mediciones</a>
+
+</div>
+
+</body>
+</html>

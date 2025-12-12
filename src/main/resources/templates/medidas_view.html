@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Mis Signos Vitales</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 20px; background-color: #f4f6f8; }
+        h1 { color: #2c3e50; text-align: center; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        .logout-btn { float: right; background: #e74c3c; padding: 8px 15px; font-size: 14px; text-decoration: none; color: white; border-radius: 4px; }
+        
+        /* Botón Guardar */
+        .save-btn { background-color: #27ae60; color: white; border: none; padding: 12px; width: 100%; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 15px; }
+        .save-btn:hover { background-color: #219150; }
+
+        /* Botones de la tabla */
+        .action-btn { padding: 5px 10px; text-decoration: none; border-radius: 3px; font-size: 0.9em; margin-right: 5px; color: white; display: inline-block; }
+        .edit-btn { background-color: #f39c12; }
+        .delete-btn { background-color: #e74c3c; }
+        .edit-btn:hover { background-color: #d68910; }
+        .delete-btn:hover { background-color: #c0392b; }
+
+        label { display: block; margin-top: 15px; font-weight: 600; color: #34495e; }
+        input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        .row { display: flex; gap: 15px; }
+        .col { flex: 1; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 40px; }
+        th { background-color: #3498db; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #eee; color: #555; vertical-align: middle; }
+        tr:hover { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="/logout" class="logout-btn">Cerrar Sesión</a>
+    
+    <h1>Hola, <span th:text="${nombreUsuario}">Usuario</span></h1>
+    <p style="text-align: center; color: #7f8c8d;">Registra tus mediciones diarias</p>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+    <form th:action="@{/medidas}" th:object="${nuevaMedida}" method="post">
+        
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="row">
+            <div class="col">
+                <label>Sistólica (Alta)</label>
+                <input type="number" th:field="*{valorSistolico}" placeholder="Ej: 120" required/>
+            </div>
+            <div class="col">
+                <label>Diastólica (Baja)</label>
+                <input type="number" th:field="*{valorDiastolico}" placeholder="Ej: 80" required/>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Fecha</label>
+                <input type="date" th:field="*{fecha}" required/>
+            </div>
+            <div class="col">
+                <label>Hora</label>
+                <input type="time" th:field="*{hora}" required/>
+            </div>
+        </div>
+
+        <button type="submit" class="save-btn">
+            <span th:text="${nuevaMedida.id == null} ? 'Guardar Nueva Medición' : 'Actualizar Medición'"></span>
+        </button>
+        
+        <div th:if="${nuevaMedida.id != null}" style="text-align: center; margin-top: 10px;">
+            <a href="/medidas" style="color: #7f8c8d; text-decoration: none;">Cancelar edición</a>
+        </div>
+    </form>
+
+    <h3 style="margin-top: 40px; color: #2c3e50;">Tu Historial</h3>
+    <table th:if="${not #lists.isEmpty(listaMedidas)}">
+        <thead>
+            <tr>
+                <th>Sistólica</th>
+                <th>Diastólica</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Acciones</th> </tr>
+        </thead>
+        <tbody>
+            <tr th:each="m : ${listaMedidas}">
+                <td th:text="${m.valorSistolico} + ' mmHg'" style="font-weight: bold;"></td>
+                <td th:text="${m.valorDiastolico} + ' mmHg'"></td>
+                <td th:text="${m.fecha}"></td>
+                <td th:text="${m.hora}"></td>
+                <td>
+                    <a th:href="@{/medidas/editar/{id}(id=${m.id})}" class="action-btn edit-btn">Editar</a>
+                    <a th:href="@{/medidas/eliminar/{id}(id=${m.id})}" class="action-btn delete-btn" 
+                       onclick="return confirm('¿Seguro que quieres borrar esta medida?');">Borrar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div th:if="${#lists.isEmpty(listaMedidas)}" style="text-align: center; margin-top: 20px; color: #999;">
+        <p>No tienes mediciones registradas todavía.</p>
+    </div>
+
+</div>
+
+</body>
+</html>

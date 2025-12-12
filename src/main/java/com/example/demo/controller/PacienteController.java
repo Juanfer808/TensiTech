@@ -16,21 +16,20 @@ public class PacienteController {
     @Autowired
     private PacienteService pacienteService;
 
-    // 1. CREATE - Crear un nuevo paciente
+    // Crear un nuevo paciente
     @PostMapping
     public ResponseEntity<Paciente> crear(@RequestBody Paciente paciente) {
-        // En un diseño REST puro, a veces se usa POST /api/pacientes en lugar de /registro
         Paciente nuevoPaciente = pacienteService.registrarPaciente(paciente);
         return new ResponseEntity<>(nuevoPaciente, HttpStatus.CREATED);
     }
 
-    // 2. READ (ALL) - Obtener lista de pacientes
+    // Obtener lista de pacientes
     @GetMapping
     public List<Paciente> obtenerTodos() {
         return pacienteService.listarTodos();
     }
 
-    // 2. READ (ONE) - Obtener un paciente por su ID
+    // Obtener un paciente por su ID
     @GetMapping("/{id}")
     public ResponseEntity<Paciente> obtenerPorId(@PathVariable Long id) {
         return pacienteService.obtenerPorId(id)
@@ -38,7 +37,7 @@ public class PacienteController {
                 .orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
 
-    // 3. UPDATE - Actualizar un paciente existente
+    // Actualizar un paciente existente
     @PutMapping("/{id}")
     public ResponseEntity<Paciente> actualizar(@PathVariable Long id, @RequestBody Paciente paciente) {
         try {
@@ -49,12 +48,12 @@ public class PacienteController {
         }
     }
 
-    // 4. DELETE - Eliminar un paciente
+    // Eliminar un paciente
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         try {
             pacienteService.eliminarPaciente(id);
-            return new ResponseEntity<>(HttpStatus.NO_CONTENT); // 204 No Content es estándar para borrados exitosos
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT); 
         } catch (RuntimeException e) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }

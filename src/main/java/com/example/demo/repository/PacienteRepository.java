@@ -7,8 +7,8 @@ import com.example.demo.model.Paciente;
 
 @Repository
 public interface PacienteRepository extends JpaRepository<Paciente, Long> {
-    // Método útil para el login (buscar por email)
+    // Login (buscar por email)
     Paciente findByEmail(String email);
-    // Método útil para validar duplicados (buscar por NSS)
+    // Validar duplicados
     Paciente findByNss(String nss);
 }

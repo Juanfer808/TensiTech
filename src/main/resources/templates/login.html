@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>TensiTech - Acceso</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-card { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        h1 { color: #1a73e8; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #1a73e8; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background-color: #1557b0; }
+        .error { color: red; margin-bottom: 15px; font-size: 0.9em; }
+        
+        /* ESTILO NUEVO PARA EL ENLACE DE REGISTRO */
+        .link { display: block; margin-top: 20px; color: #555; text-decoration: none; font-size: 0.9em; }
+        .link:hover { text-decoration: underline; color: #1a73e8; }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h1>TensiTech</h1>
+    <h3 style="color: #555;">Iniciar Sesión</h3>
+
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+
+    <form action="/login" method="post">
+        <input type="email" name="email" placeholder="Correo Electrónico" required />
+        <input type="password" name="password" placeholder="Contraseña" required />
+        <button type="submit">Entrar</button>
+    </form>
+
+    <a href="/registro" class="link">¿No tienes cuenta? Regístrate aquí</a>
+</div>
+
+</body>
+</html>
